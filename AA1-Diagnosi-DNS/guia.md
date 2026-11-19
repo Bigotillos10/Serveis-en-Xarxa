@@ -152,13 +152,6 @@ Per comprovar les interfícies de xarxa executem la següent comanda:
 ip a
 ```
 
-**Resultats obtinguts:**
-
-- IP de la interfície NAT: [ESCRIURE IP]
-- IP de la interfície Bridged: [ESCRIURE IP]
-- Nom de les interfícies: [ESCRIURE NOMS]
-- Estat de les interfícies: [ESCRIURE ESTAT]
-
 **Anàlisi:**
 
 Amb aquesta comanda podem veure les interfícies de xarxa disponibles, les seves adreces IP i el seu estat.
@@ -167,7 +160,7 @@ La interfície NAT ens permet tenir sortida a Internet i la interfície Bridged 
 
 **Captura de pantalla:**
 
-![Configuració de les interfícies de xarxa](imatges/ip-a.png)
+![Configuració de les interfícies de xarxa](/AA1-Diagnosi-DNS/img/ipa.png)
 
 ---
 
@@ -187,13 +180,6 @@ dig tecnocampus.cat A
 
 El registre A permet obtenir l'adreça IPv4 associada a un nom de domini.
 
-**Resultats obtinguts:**
-
-- Adreça IP: [ESCRIURE IP]
-- TTL: [ESCRIURE TTL]
-- Servidor DNS que ha respost: [ESCRIURE IP DEL SERVIDOR]
-- Temps de consulta: [ESCRIURE TEMPS]
-
 **Anàlisi:**
 
 La consulta ens mostra quina adreça IPv4 està associada al domini tecnocampus.cat.
@@ -206,7 +192,7 @@ El temps de consulta indica quant ha trigat el servidor a respondre.
 
 **Captura de pantalla:**
 
-![Consulta del registre A](imatges/dig-a.png)
+![Consulta del registre A](/AA1-Diagnosi-DNS/img/dig%20tecnocampus%20A.png)
 
 ## 4.2. Comanda 2: consulta dels servidors de noms NS
 
@@ -220,12 +206,6 @@ dig tecnocampus.cat NS
 
 El registre NS indica quins servidors DNS són responsables de gestionar la informació del domini.
 
-**Resultats obtinguts:**
-
-- Primer servidor NS: [ESCRIURE SERVIDOR]
-- Segon servidor NS: [ESCRIURE SERVIDOR]
-- Altres servidors NS: [ESCRIURE SI N'HI HA]
-
 **Anàlisi:**
 
 Amb aquesta consulta podem identificar els servidors de noms autoritatius del domini tecnocampus.cat.
@@ -234,7 +214,7 @@ Aquests servidors són els responsables de proporcionar la informació oficial d
 
 **Captura de pantalla:**
 
-![Consulta dels registres NS](imatges/dig-ns.png)
+![Consulta dels registres NS](/AA1-Diagnosi-DNS/img/dig-NS.png)
 
 ## 4.3. Comanda 3: consulta del registre SOA
 
@@ -248,15 +228,6 @@ dig tecnocampus.cat SOA
 
 El registre SOA (Start of Authority) conté informació administrativa i tècnica sobre la zona DNS.
 
-**Resultats obtinguts:**
-
-- Servidor principal (MNAME): [ESCRIURE SERVIDOR]
-- Correu de l'administrador (RNAME): [ESCRIURE CORREU]
-- Número de sèrie (SERIAL): [ESCRIURE NÚMERO]
-- Refresh: [ESCRIURE VALOR]
-- Retry: [ESCRIURE VALOR]
-- Expire: [ESCRIURE VALOR]
-
 **Anàlisi:**
 
 El registre SOA permet identificar el servidor DNS principal de la zona, el correu de contacte de l'administrador i el número de sèrie.
@@ -269,14 +240,14 @@ Els valors Refresh, Retry i Expire controlen diferents intervals de sincronitzac
 
 **Captura de pantalla:**
 
-![Consulta del registre SOA](imatges/dig-soa.png)
+![Consulta del registre SOA](/AA1-Diagnosi-DNS/img/dig-SOA.png)
 
 ## 4.4. Comanda 4: consulta de resolució inversa PTR
 
 **Comanda executada:**
 
 ```bash
-dig -x [IP OBTINGUDA A LA COMANDA 1]
+dig -x [108.157.113.90]
 ```
 
 **Què comprovem?**
@@ -284,12 +255,6 @@ dig -x [IP OBTINGUDA A LA COMANDA 1]
 La resolució inversa permet obtenir un nom de domini a partir d'una adreça IP.
 
 Utilitza el registre PTR, que relaciona una IP amb un nom de domini.
-
-**Resultats obtinguts:**
-
-- IP consultada: [ESCRIURE IP]
-- Nom de domini obtingut: [ESCRIURE RESULTAT]
-- Registre trobat: [ESCRIURE PTR O INDICAR SI NO N'HI HA]
 
 **Anàlisi:**
 
@@ -301,7 +266,7 @@ Si no apareix cap resultat PTR, significa que no s'ha trobat una resolució inve
 
 **Captura de pantalla:**
 
-![Consulta de resolució inversa](imatges/dig-ptr.png)
+![Consulta de resolució inversa](/AA1-Diagnosi-DNS/img/dig-x.png)
 
 ---
 
@@ -336,12 +301,6 @@ tecnocampus.cat
 
 Fem una consulta del registre A per obtenir l'adreça IP del domini tecnocampus.cat.
 
-**Resultats obtinguts:**
-
-- Servidor DNS utilitzat: [ESCRIURE SERVIDOR]
-- Adreça IP obtinguda: [ESCRIURE IP]
-- Tipus de resposta: [AUTORITATIVA / NO AUTORITATIVA]
-
 **Anàlisi:**
 
 La resposta apareix com a *Non-authoritative answer* perquè el servidor DNS que hem consultat no és el servidor autoritatiu del domini.
@@ -352,7 +311,7 @@ Això no significa que la resposta sigui incorrecta, sinó que no prové directa
 
 **Captura de pantalla:**
 
-![Consulta no autoritativa amb nslookup](imatges/nslookup-no-autoritativa.png)
+![Consulta no autoritativa amb nslookup](/AA1-Diagnosi-DNS/img/nslookup-1.png)
 
 ## 5.2. Comanda 6: consulta directa al servidor autoritatiu
 
@@ -361,27 +320,9 @@ Primer canviem el servidor DNS pel primer servidor autoritatiu que hem trobat a 
 **Comanda executada dins de nslookup:**
 
 ```bash
-server [NOM O IP DEL SERVIDOR AUTORITATIU]
+server tecnocampus.cat
 ```
 
-Si utilitzem el nom del servidor i no funciona, podem consultar la seva IP amb:
-
-```bash
-dig +short A [NOM DEL SERVIDOR NS]
-```
-
-Després tornem a fer la consulta:
-
-```bash
-set type=A
-tecnocampus.cat
-```
-
-**Resultats obtinguts:**
-
-- Servidor autoritatiu utilitzat: [ESCRIURE SERVIDOR]
-- Adreça IP obtinguda: [ESCRIURE IP]
-- Tipus de resposta: [AUTORITATIVA / NO AUTORITATIVA]
 
 **Anàlisi:**
 
@@ -397,7 +338,7 @@ Si no funciona, cal comprovar que el servidor seleccionat sigui accessible i que
 
 **Captura de pantalla:**
 
-![Consulta directa al servidor autoritatiu](imatges/nslookup-autoritativa.png)
+![Consulta directa al servidor autoritatiu](/AA1-Diagnosi-DNS/img/server-tecno.png)
 
 Per sortir del mode interactiu utilitzem:
 
@@ -421,9 +362,6 @@ Primer consultem el nom de la nostra màquina Zorin OS.
 hostname
 ```
 
-**Resultat obtingut:**
-
-- Nom de la màquina: [ESCRIURE HOSTNAME]
 
 **Anàlisi:**
 
@@ -433,7 +371,7 @@ Aquest nom ens servirà per fer la prova de resolució local amb mDNS.
 
 **Captura de pantalla:**
 
-![Comprovació del hostname](imatges/hostname.png)
+![Comprovació del hostname](/AA1-Diagnosi-DNS/img/hostname.png)
 
 ## 6.2. Prova de resolució mDNS
 
@@ -447,12 +385,6 @@ ping [HOSTNAME].local
 
 Per aturar el ping podem utilitzar `Ctrl + C`.
 
-**Resultats obtinguts:**
-
-- Hostname consultat: [ESCRIURE HOSTNAME]
-- Resposta obtinguda: [INDICAR SI FUNCIONA O NO]
-- Adreça IP resolta: [ESCRIURE IP]
-- Paquets rebuts: [ESCRIURE RESULTAT]
 
 **Anàlisi:**
 
@@ -468,7 +400,7 @@ Si la prova no funciona, pot ser per problemes de configuració de mDNS, del tal
 
 **Captura de pantalla:**
 
-![Prova de resolució mDNS](imatges/mdns-ping.png)
+![Prova de resolució mDNS](/AA1-Diagnosi-DNS/img/ping.png)
 
 ---
 
