@@ -1,0 +1,1 @@
+voy por el punto 3.2
