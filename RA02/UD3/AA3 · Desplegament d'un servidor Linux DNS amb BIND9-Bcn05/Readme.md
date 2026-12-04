@@ -1,1 +1,1 @@
-voy por el punto 3.2
+4.2 Autoritzar el secundari perquè copiï la teva zona
